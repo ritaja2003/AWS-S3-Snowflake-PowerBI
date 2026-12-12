@@ -22,9 +22,17 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 - [x] Step 1: basic folders and README
 - [x] Step 2: Git setup, with passwords and large files kept out
 - [x] Step 3: add the Superstore file and look at the data
-- [ ] Step 4: decide what the dashboard should answer
-- [ ] Step 5: S3 bucket and access
-- [ ] Step 6: Snowflake setup and loading
-- [ ] Step 7: clean and organise the data
-- [ ] Step 8: Power BI dashboard
-- [ ] Step 9: final checks
+- [ ] Step 4: create the AWS and Snowflake accounts ([guide](docs/01_accounts_and_s3.md))
+- [ ] Step 5: create the S3 bucket and upload the file ([guide](docs/01_accounts_and_s3.md))
+- [ ] Step 6: Snowflake database, raw table and file format
+- [ ] Step 7: let Snowflake read the bucket
+- [ ] Step 8: load the data
+- [ ] Step 9: build the clean analytics table
+- [ ] Step 10: Power BI dashboard
+- [ ] Step 11: final checks
+
+See the [project plan](docs/project_plan.md) for details.
+
+## Credit
+
+Based on the tutorial [AWS S3 to Snowflake ETL Pipeline](https://www.youtube.com/watch?v=VL6XbZeJzK8) by Richard Quainoo, adapted for the Superstore dataset.
