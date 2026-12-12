@@ -19,8 +19,7 @@ We follow [AWS S3 to Snowflake ETL Pipeline (Full Tutorial)](https://www.youtube
 
 | Thing | Video | Ours |
 |---|---|---|
-| Snowflake region | Cape Town | Singapore, `ap-southeast-1` |
-| S3 bucket region | Not shown | Mumbai, `ap-south-1` |
+| Region (S3 and Snowflake) | Cape Town | Singapore, `ap-southeast-1` |
 | S3 folder | sales imported data | `superstore/` |
 | Database | second DB | `SUPERSTORE_DB` |
 | Raw schema and table | raw data folder, raw data | `RAW.ORDERS` |
