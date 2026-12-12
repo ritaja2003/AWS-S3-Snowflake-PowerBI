@@ -10,7 +10,7 @@ Choose one AWS region and use it for **both** S3 and Snowflake. Pick one close t
 
 You can't move a Snowflake account to another region later from its settings page, so check this before you sign up.
 
-**This project uses Singapore (`ap-southeast-1`).**
+**In this project** Snowflake is in Singapore (`ap-southeast-1`) and the bucket is in Mumbai (`ap-south-1`). Snowflake can load from a bucket in another region; AWS may charge a small data transfer fee, which is tiny for a 2 MB file.
 
 ## B. AWS account
 
