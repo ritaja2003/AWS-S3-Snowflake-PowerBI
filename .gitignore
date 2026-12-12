@@ -9,9 +9,9 @@ credentials
 *.key
 *accessKeys*.csv
 
-# Data files: kept on this computer only
+# Data files: only the Superstore sample file is shared
 data/*
-!data/.gitkeep
+!data/superstore.csv
 
 # Power BI reports can contain a copy of the data
 *.pbix

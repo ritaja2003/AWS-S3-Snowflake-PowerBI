@@ -1,0 +1,2 @@
+# Store data files exactly as they are
+*.csv -text

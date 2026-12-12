@@ -11,7 +11,7 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 
 | Folder | What goes in it |
 |---|---|
-| `data/` | The Superstore file |
+| `data/` | The Superstore file ([what's in it](docs/dataset.md)) |
 | `aws/` | S3 bucket and access settings |
 | `snowflake/` | SQL to load and clean the data |
 | `powerbi/` | Dashboard design and measures |
@@ -21,7 +21,7 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 
 - [x] Step 1: basic folders and README
 - [x] Step 2: Git setup, with passwords and large files kept out
-- [ ] Step 3: add the Superstore file and look at the data
+- [x] Step 3: add the Superstore file and look at the data
 - [ ] Step 4: decide what the dashboard should answer
 - [ ] Step 5: S3 bucket and access
 - [ ] Step 6: Snowflake setup and loading
