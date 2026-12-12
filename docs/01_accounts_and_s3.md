@@ -10,6 +10,8 @@ Choose one AWS region and use it for **both** S3 and Snowflake. Pick one close t
 
 You can't move a Snowflake account to another region later from its settings page, so check this before you sign up.
 
+**This project uses Singapore (`ap-southeast-1`).**
+
 ## B. AWS account
 
 Skip this if you already have one.
@@ -24,7 +26,7 @@ Our file is about 2 MB, so storing it costs next to nothing.
 ## C. Snowflake account
 
 1. Go to <https://signup.snowflake.com> and start the free trial.
-2. Edition: **Standard**, as in the video.
+2. Edition: **Standard**, as in the video. Enterprise works too, and is what this project uses.
 3. Cloud provider: **Amazon Web Services**.
 4. Region: the one you picked in part A.
 5. Open the activation email, then set your username and password.

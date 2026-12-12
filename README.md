@@ -22,7 +22,7 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 - [x] Step 1: basic folders and README
 - [x] Step 2: Git setup, with passwords and large files kept out
 - [x] Step 3: add the Superstore file and look at the data
-- [ ] Step 4: create the AWS and Snowflake accounts ([guide](docs/01_accounts_and_s3.md))
+- [x] Step 4: create the AWS and Snowflake accounts ([guide](docs/01_accounts_and_s3.md))
 - [ ] Step 5: create the S3 bucket and upload the file ([guide](docs/01_accounts_and_s3.md))
 - [ ] Step 6: Snowflake database, raw table and file format
 - [ ] Step 7: let Snowflake read the bucket
