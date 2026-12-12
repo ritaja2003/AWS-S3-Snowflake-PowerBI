@@ -1,0 +1,26 @@
+# Passwords and keys: never commit these
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+*.pem
+*.p8
+*.key
+*accessKeys*.csv
+
+# Data files: kept on this computer only
+data/*
+!data/.gitkeep
+
+# Power BI reports can contain a copy of the data
+*.pbix
+
+# Logs, Python leftovers and system files
+*.log
+__pycache__/
+.venv/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store
