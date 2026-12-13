@@ -1,0 +1,33 @@
+// DAX measures for the Superstore dashboard.
+// In Power BI: Home > New measure, paste ONE measure at a time, press Enter.
+// The table is called ORDERS (rename it to this if Power BI named it differently).
+
+Total Sales = SUM ( ORDERS[SALES] )
+
+Total Profit = SUM ( ORDERS[PROFIT] )
+
+Profit Margin % = DIVIDE ( [Total Profit], [Total Sales] )
+
+Orders = DISTINCTCOUNT ( ORDERS[ORDER_ID] )
+
+Units Sold = SUM ( ORDERS[QUANTITY] )
+
+Customers = DISTINCTCOUNT ( ORDERS[CUSTOMER_ID] )
+
+Avg Order Value = DIVIDE ( [Total Sales], [Orders] )
+
+Avg Discount % = DIVIDE ( SUMX ( ORDERS, ORDERS[SALES] * ORDERS[DISCOUNT] ), [Total Sales] )
+
+Loss Rows % = DIVIDE ( CALCULATE ( COUNTROWS ( ORDERS ), ORDERS[IS_LOSS] = TRUE () ), COUNTROWS ( ORDERS ) )
+
+Avg Days to Ship = AVERAGE ( ORDERS[DAYS_TO_SHIP] )
+
+// ---- Year-on-year growth: needs the Dates table from the guide (part F) ----
+
+Sales Last Year = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Sales YoY % = DIVIDE ( [Total Sales] - [Sales Last Year], [Sales Last Year] )
+
+Profit Last Year = CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( Dates[Date] ) )
+
+Profit YoY % = DIVIDE ( [Total Profit] - [Profit Last Year], [Profit Last Year] )
