@@ -6,9 +6,10 @@ USE ROLE ACCOUNTADMIN;
 
 -- 1. Replace the placeholder with the role ARN from AWS, then run this.
 --    Change it in Snowflake only. The ARN contains your AWS account ID.
---    Don't drop and recreate this later: the external ID would change
---    and the AWS role would stop trusting it.
-CREATE STORAGE INTEGRATION IF NOT EXISTS S3_CONNECT
+--    OR REPLACE also fixes an earlier attempt that used another role.
+--    Once part D is done, don't run this again: a new external ID would be
+--    created and the AWS role would stop trusting Snowflake.
+CREATE OR REPLACE STORAGE INTEGRATION S3_CONNECT
     TYPE = EXTERNAL_STAGE
     STORAGE_PROVIDER = 'S3'
     ENABLED = TRUE
