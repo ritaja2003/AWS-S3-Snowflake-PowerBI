@@ -25,7 +25,7 @@ The bucket is private, so Snowflake needs permission to read it. Instead of shar
 3. Tick **Require external ID** and enter `0000`. This is temporary.
 4. Leave **Require MFA** unticked, because Snowflake can't use MFA. Click **Next**.
 5. Find and tick `superstore-read-only`, then click **Next**.
-6. Name it `snowflake-superstore-role` and click **Create role**.
+6. Name it `snowflake-s3-access-role` and click **Create role**.
 7. Open the role and copy its **ARN**.
 
 ## C. Create the connection in Snowflake
@@ -37,7 +37,7 @@ The bucket is private, so Snowflake needs permission to read it. Instead of shar
 
 ## D. Make the role trust Snowflake
 
-1. Back in AWS, open `snowflake-superstore-role` and its **Trust relationships** tab.
+1. Back in AWS, open `snowflake-s3-access-role` and its **Trust relationships** tab.
 2. Click **Edit trust policy** and replace everything with [snowflake_trust_policy.json](../aws/snowflake_trust_policy.json).
 3. Replace the two placeholders with the two values from Snowflake, then click **Update policy**.
 
