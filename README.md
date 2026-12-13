@@ -25,8 +25,8 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 - [x] Step 4: create the AWS and Snowflake accounts ([guide](docs/01_accounts_and_s3.md))
 - [x] Step 5: create the S3 bucket and upload the file ([guide](docs/01_accounts_and_s3.md))
 - [x] Step 6: Snowflake database, raw table and file format ([SQL](snowflake/01_setup.sql))
-- [ ] Step 7: let Snowflake read the bucket ([guide](docs/02_connect_snowflake_to_s3.md))
-- [ ] Step 8: load the data
+- [x] Step 7: let Snowflake read the bucket ([guide](docs/02_connect_snowflake_to_s3.md))
+- [ ] Step 8: load the data ([SQL](snowflake/03_load_data.sql))
 - [ ] Step 9: build the clean analytics table
 - [ ] Step 10: Power BI dashboard
 - [ ] Step 11: final checks

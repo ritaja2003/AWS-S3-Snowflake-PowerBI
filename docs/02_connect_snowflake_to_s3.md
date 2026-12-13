@@ -44,3 +44,5 @@ The bucket is private, so Snowflake needs permission to read it. Instead of shar
 ## E. Test it
 
 Wait a minute, then run part 3 of the SQL. The result should report success for reading the file. If it says access is denied, wait another minute and try again before changing anything.
+
+If the error names a different role from the one you set up, Snowflake has the wrong role ARN. Fix it with the `ALTER` line in the SQL file, which keeps the external ID, so the trust policy doesn't need changing.

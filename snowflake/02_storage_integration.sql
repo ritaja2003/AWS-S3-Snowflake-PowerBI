@@ -16,6 +16,10 @@ CREATE OR REPLACE STORAGE INTEGRATION S3_CONNECT
     STORAGE_AWS_ROLE_ARN = '<PASTE_ROLE_ARN_HERE>'
     STORAGE_ALLOWED_LOCATIONS = ('s3://superstore-sales-4827-sg/superstore/');
 
+-- If the test in part 3 names the wrong role, point the connection at the
+-- right one. This keeps the external ID, so the AWS trust policy still works:
+--   ALTER STORAGE INTEGRATION S3_CONNECT SET STORAGE_AWS_ROLE_ARN = '<ROLE_ARN>';
+
 -- 2. Copy two values from this result into the AWS role:
 --    STORAGE_AWS_IAM_USER_ARN and STORAGE_AWS_EXTERNAL_ID
 DESC INTEGRATION S3_CONNECT;
