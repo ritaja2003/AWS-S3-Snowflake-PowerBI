@@ -22,6 +22,10 @@ Loss Rows % = DIVIDE ( CALCULATE ( COUNTROWS ( ORDERS ), ORDERS[IS_LOSS] = TRUE 
 
 Avg Days to Ship = AVERAGE ( ORDERS[DAYS_TO_SHIP] )
 
+// Colours loss-making bars red and profitable ones green.
+// Use it in a bar chart: Format > Bars > Colors > fx > Field value > Profit Color.
+Profit Color = IF ( SUM ( ORDERS[PROFIT] ) < 0, "#D64545", "#2E8B57" )
+
 // ---- Year-on-year growth: needs the Dates table from the guide (part F) ----
 
 Sales Last Year = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dates[Date] ) )
