@@ -53,9 +53,16 @@ Row counts and totals were checked at every stage: 9,994 rows, $2,297,200.86 sal
 - [x] Step 8: load the data ([SQL](snowflake/03_load_data.sql))
 - [x] Step 9: build the clean analytics table ([SQL](snowflake/04_clean_data.sql))
 - [x] Step 10: Power BI dashboard ([guide](docs/03_power_bi.md))
-- [ ] Step 11: final checks
+- [x] Step 11: final checks and clean-up
 
 See the [project plan](docs/project_plan.md) for details.
+
+## Final checks
+
+- **Totals match at every stage:** the CSV, the S3 file (same MD5 fingerprint), Snowflake's raw and clean tables and the Power BI cards all give 9,994 rows, $2.30M sales and $286.40K profit.
+- **No secrets on GitHub:** the whole history was scanned for keys, passwords and account IDs. Snowflake reads S3 through an IAM role, so no AWS keys exist anywhere.
+- **Leftovers removed:** an earlier test bucket and IAM role were deleted, leaving one private bucket and one read-only role.
+- **Low running cost:** the X-Small warehouse suspends after 1 minute idle and resumes on its own when a query runs.
 
 ## Credit
 
