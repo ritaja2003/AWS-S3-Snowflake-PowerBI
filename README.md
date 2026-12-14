@@ -7,6 +7,30 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
    (source)        (storage)     (load, clean)  (dashboard)
 ```
 
+![Superstore Sales Dashboard](docs/dashboard.png)
+
+## Key findings
+
+- **Sales grew 51%** from $484K in 2014 to $733K in 2017, after a small dip in 2015.
+- **Overall profit margin is 12.5%** ($286K profit on $2.30M sales).
+- **Furniture barely breaks even** (2.5% margin), against about 17% for Technology and Office Supplies.
+- **Tables, Bookcases and Supplies lose money.**
+- **Heavy discounts drive the losses:** Machines, Tables and Bookcases average 18–25% discount and keep 2% or less as profit.
+- **West is the strongest region**; Central has the lowest margin (7.9%).
+- **Consumers bring in about half of all sales** (51%).
+
+## How it works
+
+| Stage | What happens | Files |
+|---|---|---|
+| Amazon S3 | The CSV is stored in a private bucket in Singapore | [guide](docs/01_accounts_and_s3.md) |
+| AWS IAM | A read-only role lets Snowflake read one folder, with no passwords or keys | [policy](aws/snowflake_read_policy.json), [guide](docs/02_connect_snowflake_to_s3.md) |
+| Snowflake: load | A storage integration and stage feed `COPY INTO` a raw table | [setup](snowflake/01_setup.sql), [connection](snowflake/02_storage_integration.sql), [load](snowflake/03_load_data.sql) |
+| Snowflake: clean | Dates, numbers, postal codes and spaces are fixed in an analytics table, and new columns are added | [clean](snowflake/04_clean_data.sql) |
+| Power BI | Imports the clean table; DAX measures drive the dashboard | [measures](powerbi/measures.dax), [guide](docs/03_power_bi.md) |
+
+Row counts and totals were checked at every stage: 9,994 rows, $2,297,200.86 sales and $286,397.02 profit throughout.
+
 ## Folders
 
 | Folder | What goes in it |
@@ -28,7 +52,7 @@ superstore.csv  →  Amazon S3  →  Snowflake  →  Power BI
 - [x] Step 7: let Snowflake read the bucket ([guide](docs/02_connect_snowflake_to_s3.md))
 - [x] Step 8: load the data ([SQL](snowflake/03_load_data.sql))
 - [x] Step 9: build the clean analytics table ([SQL](snowflake/04_clean_data.sql))
-- [ ] Step 10: Power BI dashboard ([guide](docs/03_power_bi.md))
+- [x] Step 10: Power BI dashboard ([guide](docs/03_power_bi.md))
 - [ ] Step 11: final checks
 
 See the [project plan](docs/project_plan.md) for details.
